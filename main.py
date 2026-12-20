@@ -6,9 +6,8 @@ from aiogram.filters import CommandStart, Command
 from aiogram.types import Message
 from database import init_database
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-
-bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
+
 
 
 @dp.message(CommandStart())
@@ -54,6 +53,7 @@ async def help_command(message: Message):
 async def main():
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN is not configured")
+    bot = Bot(token=BOT_TOKEN)
     init_database()
     await dp.start_polling(bot)
 
