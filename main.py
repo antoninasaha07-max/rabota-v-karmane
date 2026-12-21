@@ -4,14 +4,19 @@ import os
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart, Command
 from aiogram.types import Message
-from database import init_database
+from database import init_database, add_user
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 dp = Dispatcher()
 
 
 
-@dp.message(CommandStart())
+@dp.message(CommandStart())                                                                                                                                                                                                                                             
 async def start(message: Message):
+    add_user(   
+        message.from_user.id,
+        message.from_user.username,
+        message.from_user.full_name
+    )
     await message.answer(
         "🌸 Добро пожаловать в «Работа в кармане»!\n\n"
         "🎒 Здесь собраны фриланс-заказы "
